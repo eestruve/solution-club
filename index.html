@@ -276,6 +276,13 @@
         body .yButton .yButtonWave {
             border-color: #FCEA0E !important;
         }
+        @media (max-width: 767px) {
+            body.cookie-banner-open .yButton {
+                opacity: 0 !important;
+                pointer-events: none !important;
+                transition: opacity 0.25s ease !important;
+            }
+        }
     </style>
     <!-- Официальный скрипт YClients виджета (async для мгновенного рендера первого экрана) -->
     <script async type="text/javascript" src="https://w2546655.yclients.com/widgetJS" charset="UTF-8"></script>
@@ -456,7 +463,10 @@
                                     <span class="hidden sm:inline">Офис в БЦ «Искра-Парк»</span>
                                 </div>
                                 <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight mb-4 max-w-4xl">
-                                    Чистый дом без вашего контроля и доплат на месте
+                                    <span>Ваш дом — идеальный всегда</span>
+                                    <span class="block text-[#FCEA0E] text-base sm:text-xl md:text-2xl font-bold leading-snug tracking-normal mt-3">
+                                        Премиальная уборка квартир в Москве&nbsp;— без вашего контроля и доплат на месте
+                                    </span>
                                 </h1>
                                 <p class="text-white/90 text-base md:text-xl font-normal max-w-2xl mx-auto leading-relaxed mb-8">
                                     Поддерживающая уборка от <strong class="text-white font-extrabold">4&nbsp;390&nbsp;₽</strong> с 1&nbsp;часом глажки в подарок, генеральная и после ремонта — по твёрдой смете в договоре. Ключи можно оставить в офисе БЦ «Искра-Парк», оплата — после приёмки.
@@ -1464,7 +1474,7 @@
                                     <ul class="space-y-3 text-xs text-slate-700 dark:text-slate-200 font-medium">
                                         <li class="flex items-start gap-2.5">
                                             <span class="material-symbols-outlined text-emerald-600 text-[18px] flex-shrink-0 mt-0.5">check_circle</span>
-                                            <span><strong>Постоянная помощница</strong> за вашей семьёй + обученная замена по чек-листу на время отпуска или болезни</span>
+                                            <span><strong>Постоянная помощница закрепляется</strong> за вашей семьёй + обученная замена по чек-листу на время отпуска или болезни</span>
                                         </li>
                                         <li class="flex items-start gap-2.5">
                                             <span class="material-symbols-outlined text-emerald-600 text-[18px] flex-shrink-0 mt-0.5">check_circle</span>
@@ -2124,16 +2134,16 @@
     </dialog>
 
     <!-- Плавающий Cookie-баннер (Consent Banner) -->
-    <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 md:left-8 md:right-auto md:max-w-md z-50 p-4 bg-slate-900/95 text-white backdrop-blur-md rounded-2xl shadow-2xl border border-white/15 flex flex-col gap-3 transition-transform duration-300 translate-y-32 opacity-0 pointer-events-none">
+    <div id="cookie-banner" style="z-index: 1000001;" class="fixed bottom-4 left-4 right-4 md:left-8 md:right-auto md:max-w-md p-4 bg-slate-900/95 text-white backdrop-blur-md rounded-2xl shadow-2xl border border-white/15 flex flex-col gap-3 transition-transform duration-300 translate-y-32 opacity-0 pointer-events-none">
         <div class="flex items-start gap-3">
             <span class="material-symbols-outlined text-amber-400 text-2xl flex-shrink-0">cookie</span>
             <p class="text-xs text-slate-300 leading-relaxed">
                 Мы используем файлы cookie и аналитику для корректной работы сайта и виджета онлайн-записи. Оставаясь на сайте, вы соглашаетесь с 
-                <button type="button" onclick="openPrivacyModal()" class="text-amber-400 underline hover:text-amber-300">Политикой конфиденциальности</button>.
+                <button type="button" onclick="openPrivacyModal()" class="text-amber-400 underline hover:text-amber-300 cursor-pointer">Политикой конфиденциальности</button>.
             </p>
         </div>
-        <div class="flex items-center justify-end gap-2">
-            <button type="button" onclick="acceptCookies()" class="bg-[#FCEA0E] hover:bg-[#ebda0a] text-slate-900 font-extrabold text-xs px-4 py-2 rounded-xl transition-all shadow-md">
+        <div class="flex items-center justify-start sm:justify-end gap-2">
+            <button type="button" onclick="acceptCookies()" class="w-full sm:w-auto bg-[#FCEA0E] hover:bg-[#ebda0a] text-slate-900 font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer">
                 Принять и продолжить
             </button>
         </div>
@@ -2536,6 +2546,7 @@
                 setTimeout(() => {
                     if (banner) {
                         banner.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+                        document.body.classList.add('cookie-banner-open');
                     }
                 }, 1200);
             }
@@ -2544,6 +2555,7 @@
         function acceptCookies() {
             const banner = document.getElementById('cookie-banner');
             localStorage.setItem('solution_cookie_accepted', 'true');
+            document.body.classList.remove('cookie-banner-open');
             if (banner) {
                 banner.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
             }
