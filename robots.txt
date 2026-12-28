@@ -2,26 +2,40 @@ User-agent: *
 Allow: /
 Allow: /images/
 Disallow: /cgi-bin/
-Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&_openstat /
 
 User-agent: Yandex
 Allow: /
-Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&_openstat /
 
 User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
-Host: https://solution-club.ru
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
 Sitemap: https://solution-club.ru/sitemap.xml
