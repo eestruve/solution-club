@@ -16,7 +16,9 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); 
 .tabular-nums { font-variant-numeric: tabular-nums; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #FCEA0E; outline-offset: 2px; }
 h1, h2, h3 { text-wrap: balance; }
-body .yButton .yButtonText, .yButton .yButtonText { color: #222222 !important; font-weight: 800 !important; font-family: 'Inter', sans-serif !important; }
+body .yButton { transition: opacity 0.3s ease, transform 0.3s ease !important; }
+body:not(.scrolled-past-hero) .yButton { opacity: 0 !important; pointer-events: none !important; transform: scale(0.85) !important; }
+body .yButton .yButtonText, .yButton .yButtonText { color: #222222 !important; font-weight: 800 !important; font-family: 'Inter', 'Inter Fallback', sans-serif !important; }
 body .yButton .yButtonWave { border-color: #FCEA0E !important; }
 body.theme-building .yButton .yButtonText { color: #FFFFFF !important; }
 body.theme-building .yButton .yButtonWave { border-color: #E30613 !important; }

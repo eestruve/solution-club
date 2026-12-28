@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 
 <head>
@@ -151,15 +151,11 @@
     </script>
 
     <!-- Скомпилированный статический Tailwind CSS -->
+        <link rel="preload" as="font" type="font/woff2" href="fonts/inter-cyrillic.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/material-symbols-27.woff2" crossorigin />
+    <link rel="preload" as="image" href="images/hero_cleaning_bg.jpg" fetchpriority="high" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="styles.css" />
-
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-    <!-- Google Material Symbols -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
 
     <script>
         document.fonts.ready.then(() => {
@@ -224,12 +220,19 @@
             } catch (e) {}
         };
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FK41GYM1C"></script>
-    <script>
+        <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-4FK41GYM1C');
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4FK41GYM1C';
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', 'G-4FK41GYM1C');
+            }, 2000);
+        });
     </script>
 </head>
 
@@ -2554,6 +2557,20 @@
                 }
             } catch (e) {}
         });
+    </script>
+    <script>
+        // Показывать плавающую кнопку YClients только со второго экрана (после Hero)
+        (function() {
+            var toggleYBtn = function() {
+                if (window.scrollY > 360) {
+                    document.body.classList.add('scrolled-past-hero');
+                } else {
+                    document.body.classList.remove('scrolled-past-hero');
+                }
+            };
+            window.addEventListener('scroll', toggleYBtn, { passive: true });
+            document.addEventListener('DOMContentLoaded', toggleYBtn);
+        })();
     </script>
 </body>
 
